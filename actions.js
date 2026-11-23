@@ -1,4 +1,3 @@
-
 // РЕАГИРУЕТ.
 // Что происходит по нажатиям. В конце — первый запуск страницы.
 
@@ -48,7 +47,7 @@ document.querySelectorAll('[data-player]').forEach((btn) => {
 
 // Отмена и новая игра меняют историю очков и перерисовывают табло
 function changeHistory(action) {
-  if (action === 'undo') history.shift();
+  if (action === 'undo') history.pop();
   if (action === 'new') history = [];
   renderMatch();
 }
