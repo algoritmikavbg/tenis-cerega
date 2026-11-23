@@ -58,6 +58,13 @@ document.getElementById('newgame').addEventListener('click', () => changeHistory
 document.getElementById('name-a').addEventListener('input', renderMatch);
 document.getElementById('name-b').addEventListener('input', renderMatch);
 
+// Тёмная тема
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+  const dark = document.body.classList.toggle('dark');
+  themeBtn.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+});
+
 // Первый запуск
 setInterval(renderQueue, 5000);
 renderMatch();
