@@ -48,8 +48,19 @@ document.querySelectorAll('[data-player]').forEach((btn) => {
 
 // Отмена и новая игра меняют историю очков и перерисовывают табло
 function changeHistory(action) {
-  if (action === 'undo') history.pop();
-  if (action === 'new') history = [];
+  if (action === 'undo') {
+    history.pop();
+  }
+  if (action === 'new') {
+    const w = winner();
+    if (w !== null) {
+      const nameA = document.getElementById('name-a').value.trim() || 'Игрок 1';
+      const nameB = document.getElementById('name-b').value.trim() || 'Игрок 2';
+      addWinner(w === 'a' ? nameA : nameB);
+      renderWinners();
+    }
+    history = [];
+  }
   renderMatch();
 }
 
@@ -70,3 +81,4 @@ themeBtn.addEventListener('click', () => {
 setInterval(renderQueue, 5000);
 renderMatch();
 renderQueue();
+renderWinners();

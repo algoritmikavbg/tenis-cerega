@@ -41,6 +41,25 @@ function renderMatch() {
   document.getElementById('status').textContent = w ? 'Победил ' + (w === 'a' ? nameA : nameB) : '';
 }
 
+function renderWinners() {
+  const list = document.getElementById('winners-list');
+  list.innerHTML = '';
+  const sorted = winners.slice().sort((x, y) => y.wins - x.wins);
+  sorted.forEach((w) => {
+    const li = document.createElement('li');
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = w.name;
+    const wins = document.createElement('span');
+    wins.className = 'wait';
+    wins.textContent = '— ' + w.wins;
+    li.append(nm, wins);
+    list.appendChild(li);
+  });
+  const empty = document.getElementById('winners-empty');
+  if (empty) empty.style.display = winners.length ? 'none' : '';
+}
+
 function say(text) {
   document.getElementById('q-msg').textContent = text;
 }
