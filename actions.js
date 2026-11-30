@@ -18,8 +18,35 @@ document.getElementById('q-add').addEventListener('click', () => {
 document.getElementById('next').addEventListener('click', () => {
   if (queue.length === 0) { say('Очередь пуста'); return; }
   say('');
-  playing = queue.shift().name;
-  renderQueue();
+
+  const w = winner();
+
+  if (w !== null) {
+    // Партия закончена: фиксируем победу и меняем игрока на табло
+    const nameA = document.getElementById('name-a').value.trim() || 'Игрок 1';
+    const nameB = document.getElementById('name-b').value.trim() || 'Игрок 2';
+    addWinner(w === 'a' ? nameA : nameB);
+    renderWinners();
+
+    const nextName = queue.shift().name;
+    playing = nextName;
+
+    // Вписываем нового игрока вместо проигравшего
+    if (w === 'a') {
+      document.getElementById('name-b').value = nextName;
+    } else {
+      document.getElementById('name-a').value = nextName;
+    }
+
+    // Начинаем новую партию с 0:0
+    history = [];
+    renderQueue();
+    renderMatch();
+  } else {
+    // Партия не закончена: просто показываем первого у стола
+    playing = queue.shift().name;
+    renderQueue();
+  }
 });
 
 document.getElementById('q-list').addEventListener('click', (event) => {
